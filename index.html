@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>NOVA | Shop the next</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog-data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="#home">NOVA<span>.</span></a>
+      <ul class="nav-links"><li><a href="#home">Home</a></li><li><a href="#shop">Shop</a></li><li><a href="#categories">Categories</a></li><li><a href="#about">About</a></li></ul>
+      <div class="nav-actions"><button id="searchToggle" aria-label="Search">⌕</button><button id="wishlistButton" aria-label="Show wishlist">♡ <span id="wishlistCount">0</span></button><button id="cartButton" aria-label="Open cart">Bag <span id="cartCount">0</span></button></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home"><div class="hero-content"><p class="eyebrow">THE FUTURE OF SHOPPING</p><h1>Find your next <span>favourite.</span></h1><p>Thoughtful finds for your everyday. Discover a collection made to feel a little more you.</p><a href="#shop" class="primary-link">Explore collection <span>↗</span></a></div><div class="hero-orbit" aria-hidden="true"><span>N</span></div></section>
+    <section class="shop-shell" id="shop">
+      <aside class="filters" id="categories"><p class="eyebrow">REFINE YOUR SEARCH</p><h2>Categories</h2><div class="category-list" id="categoryList"></div>
+        <label class="filter-label" for="priceFilter">Maximum price <output id="priceOutput">₹50,000</output></label><input id="priceFilter" type="range" min="500" max="50000" step="500" value="50000">
+        <label class="filter-label" for="ratingFilter">Minimum rating</label><select id="ratingFilter"><option value="0">Any rating</option><option value="3">3 stars & up</option><option value="4">4 stars & up</option><option value="4.5">4.5 stars & up</option></select>
+        <label class="check-label"><input id="inStockFilter" type="checkbox"> In stock only</label><button class="text-button" id="clearFilters">Clear filters</button>
+      </aside>
+      <div class="catalog"><div class="catalog-heading"><div><p class="eyebrow">THE NOVA EDIT</p><h2>Shop all products</h2><p class="muted" id="resultCount"></p></div><div class="catalog-tools"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products" aria-label="Search products"></label><label class="sort-label" for="sortSelect">Sort</label><select id="sortSelect"><option value="featured">Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating">Top rated</option><option value="name">Name: A to Z</option></select></div></div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="about" id="about"><p class="eyebrow">A LITTLE MORE THOUGHTFUL</p><h2>Good finds. Better everyday.</h2><p>NOVA brings together useful design, considered quality and the little things that make a space or a day feel yours.</p></section>
+  </main>
+  <footer><a class="logo" href="#home">NOVA<span>.</span></a><p>Everything you need, all in one place.</p><p>© <span id="year"></span> NOVA</p></footer>
+  <div class="scrim" id="scrim"></div>
+  <aside class="side-panel" id="cartPanel" aria-label="Shopping bag" aria-hidden="true"><div class="panel-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag</h2></div><button class="icon-button" data-close-panel aria-label="Close bag">×</button></div><div class="panel-items" id="cartItems"></div><div class="panel-footer"><div class="total-row"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><p class="muted tiny">Shipping and any applicable taxes are shown at checkout.</p><button class="primary-button" id="checkoutButton">Continue to checkout <span>→</span></button></div></aside>
+  <aside class="side-panel" id="wishlistPanel" aria-label="Wishlist" aria-hidden="true"><div class="panel-heading"><div><p class="eyebrow">SAVED FOR LATER</p><h2>Your wishlist</h2></div><button class="icon-button" data-close-panel aria-label="Close wishlist">×</button></div><div class="panel-items" id="wishlistItems"></div></aside>
+  <dialog id="productDialog" class="product-dialog"><button class="dialog-close icon-button" data-close-dialog aria-label="Close product details">×</button><div id="productDetail"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== Checkout (UPI / Card / COD) ===== -->
+  <dialog id="checkoutDialog" class="product-dialog">
+    <button class="dialog-close icon-button" data-close-dialog aria-label="Close checkout">×</button>
+    <form id="checkoutForm" style="padding:24px;display:grid;gap:12px">
+      <h2>Checkout</h2>
+      <input name="name" placeholder="Full name" required>
+      <input name="phone" type="tel" placeholder="Phone (10 digits)" pattern="[0-9]{10}" required>
+      <textarea name="address" placeholder="Delivery address" required></textarea>
+
+      <label><input type="radio" name="pay" value="online" checked> UPI / Card</label>
+      <label><input type="radio" name="pay" value="cod"> Cash on Delivery</label>
+
+      <strong>Total: <span id="coTotal"></span></strong>
+      <button class="primary-button" type="submit">Place order</button>
+      <p id="coStatus" class="muted"></p>
+    </form>
+  </dialog>
+
+  <!-- ===== Thank-you popup (top of screen) ===== -->
+  <dialog id="thanksDialog" class="product-dialog" style="margin:24px auto auto;max-width:420px;width:90%;text-align:center">
+    <div style="padding:28px;display:grid;gap:12px">
+      <h2>Thank you for your purchase!</h2>
+      <p id="thanksMsg"></p>
+      <p id="thanksOrder" class="muted tiny"></p>
+      <button class="primary-button" data-close-dialog>OK</button>
+    </div>
+  </dialog>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="checkout.js" defer></script>
+</body>
+</html>
